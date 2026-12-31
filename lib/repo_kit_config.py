@@ -36,7 +36,8 @@ SKILL_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 WORKTREES = ".claude/worktrees"
 LOCK = "repo-kit.lock.json"
 # Skills every repository gets from the kit (finalize's review step uses canon-review, its push
-# step pr-conflicts). A repository lists a skill of the same name in its own config to replace one.
+# step pr-conflicts; effort-dashboard tracks long work). A repository lists a skill of the same name
+# in its own config to replace one.
 # A `kit:<path>` source is a folder inside this kit, so the lock never records a machine's path.
 KIT = Path(__file__).resolve().parent.parent
 KIT_SKILLS = KIT / "kit-skills.json"
@@ -388,6 +389,8 @@ rerun the kit's `bootstrap.sh` after changing it.
   without them; the rest is on you.
 - **Conflicts.** Bring a branch up to date by merging the base branch, never by rebasing or
   force-pushing; resolve conflicts by intent and ask when unclear (skill `pr-conflicts`).
+- **Progress.** For work spanning several stages, repos or agents, keep a dashboard (skill
+  `effort-dashboard`).
 - **Skills.** Each skill has one copy, in `.agents/skills/<name>/`: Codex and Antigravity read it
   there, and `.claude/skills/<name>` links to it. Skills installed by the kit or from other
   repositories ({external}) are recorded in `repo-kit.lock.json`: never edit them here; change

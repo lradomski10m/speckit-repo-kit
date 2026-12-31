@@ -5,6 +5,10 @@
       "source": "kit:skills/pr-conflicts"
     },
     {
+      "name": "effort-dashboard",
+      "source": "kit:skills/effort-dashboard"
+    },
+    {
       "name": "canon-review",
       "source": "https://github.com/npow/claude-skills.git",
       "ref": "7e961cbbf2a03c34e0ae924f08342b323e184abb",
