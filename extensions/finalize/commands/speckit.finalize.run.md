@@ -32,6 +32,14 @@ needs its own explicit approval of the listed paths; approval to ship does not c
    `AGENTS.md`; load the repository's pull-request/CI skill if `AGENTS.md` names one. Keep the
    pushed commit and the PR number across retries.
 
+## Who does what
+
+The agent running this command supervises (`AGENTS.md`, Orchestration). It reviews, runs the git
+and pull request steps and waits for CI. It hands these to subagents: the `verify` and `test`
+steps, any rerun of them, diagnosis and fixes, and starting the app or checking it in a browser.
+A subagent that runs checks reports the exact commands, results and failures; read that report
+and do not rerun them.
+
 ## Running a step
 
 For each step from `--from` to `--to`:
@@ -43,7 +51,8 @@ For each step from `--from` to `--to`:
   `canon-design-review` beside it. It reviews the local diff before any PR exists, so follow its
   practices and verdict rules but take the diff from git and render the result instead of posting
   a PR comment.
-- `run: $ <command>`: run the shell command from the repository root.
+- `run: $ <command>`: run the shell command from the repository root; for `verify` and `test`, a
+  subagent runs it.
 - `run: gate`: stop, and tell the person what to review and how to continue.
 - `until: <condition>`: repeat the step until the condition holds (`no-new-tasks`, `green`);
   judge the description, not just a command's exit status.
@@ -53,9 +62,10 @@ the repair loop below; it is not a handoff to the user.
 
 ## Repair and quiet waiting
 
-1. Diagnose the exact failing check or test on the commit that was tested. Read only the failing
-   job's details or log.
-2. Fix the cause, run the relevant local validation, and repeat from `verify` through `push`.
+1. Have a subagent diagnose the exact failing check or test on the commit that was tested,
+   reading only the failing job's details or log.
+2. Have it fix the cause and run the relevant local validation, review the diff, and repeat from
+   `verify` through `push`.
    Revisit converge or design-sync when the fix changes requirements or design. A new commit
    invalidates earlier CI results. Keep looping until branch CI and the PR's checks are green on
    the current commit.

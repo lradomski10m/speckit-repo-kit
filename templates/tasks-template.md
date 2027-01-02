@@ -14,18 +14,23 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
-## Format: `[ID] [P?] [Story] Description`
+## Format: `[ID] [P?] [M:x] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[M:x]**: Model for the subagent that executes the task: `haiku` (lookups, mechanical edits),
   `sonnet` (most implementation and tests), `opus` (hard design, debugging, review). Medium
-  reasoning effort unless the task says otherwise.
+  reasoning effort unless the task says otherwise. Every task carries it, including tests, checks,
+  browser checks and docs.
+- **[supervisor]**: Takes the place of `[M:x]` on the steps the supervisor does itself: reviewing,
+  finalize and commits.
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
-**Execution**: the agent running implement is the supervisor. It does not implement tasks itself:
-it dispatches each task to a subagent with the `[M:x]` model, runs every `[P]` group of ready tasks
-in parallel (one message, several subagents), reviews the results, and ticks the task off.
+**Execution**: the agent running implement is the supervisor. It does not do `[M:x]` tasks itself:
+it dispatches each one to a subagent with that model, runs every `[P]` group of ready tasks in
+parallel (one message, several subagents), reviews the diffs and results, and ticks the task off.
+A subagent that runs checks reports the exact commands, results and failures; the supervisor reads
+that report and does not rerun them. Fixes are delegated too.
 
 ## Path Conventions
 
@@ -57,9 +62,9 @@ in parallel (one message, several subagents), reviews the results, and ticks the
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 [M:sonnet] Create project structure per implementation plan
+- [ ] T002 [M:sonnet] Initialize [language] project with [framework] dependencies
+- [ ] T003 [P] [M:haiku] Configure linting and formatting tools
 
 ---
 
@@ -71,12 +76,12 @@ in parallel (one message, several subagents), reviews the results, and ticks the
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 [M:sonnet] Setup database schema and migrations framework
+- [ ] T005 [P] [M:opus] Implement authentication/authorization framework
+- [ ] T006 [P] [M:sonnet] Setup API routing and middleware structure
+- [ ] T007 [M:sonnet] Create base models/entities that all stories depend on
+- [ ] T008 [M:sonnet] Configure error handling and logging infrastructure
+- [ ] T009 [M:haiku] Setup environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -92,17 +97,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [M:sonnet] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T011 [P] [M:sonnet] [US1] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [M:sonnet] [US1] Create [Entity1] model in src/models/[entity1].py
+- [ ] T013 [P] [M:sonnet] [US1] Create [Entity2] model in src/models/[entity2].py
+- [ ] T014 [M:sonnet] [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
+- [ ] T015 [M:sonnet] [US1] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T016 [M:sonnet] [US1] Add validation and error handling
+- [ ] T017 [M:sonnet] [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -116,15 +121,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (REQUIRED) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [M:sonnet] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T019 [P] [M:sonnet] [US2] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [M:sonnet] [US2] Create [Entity] model in src/models/[entity].py
+- [ ] T021 [M:sonnet] [US2] Implement [Service] in src/services/[service].py
+- [ ] T022 [M:sonnet] [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T023 [M:sonnet] [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -138,14 +143,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (REQUIRED) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [M:sonnet] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T025 [P] [M:sonnet] [US3] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [M:sonnet] [US3] Create [Entity] model in src/models/[entity].py
+- [ ] T027 [M:sonnet] [US3] Implement [Service] in src/services/[service].py
+- [ ] T028 [M:sonnet] [US3] Implement [endpoint/feature] in src/[location]/[file].py
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -158,18 +163,21 @@ Examples of foundational tasks (adjust based on your project):
 ## Phase N: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improvements that affect multiple user stories, and the records every change keeps
-current (design docs, agent guidance, ADRs). Keep the last five tasks in every task list.
+current (design docs, agent guidance, ADRs). Keep the last six tasks in every task list.
 
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Run quickstart.md validation
-- [ ] TXXX Update `docs/design/` for every doc the plan's "Design context" names, create the ones
+- [ ] TXXX [M:sonnet] Code cleanup and refactoring
+- [ ] TXXX [M:sonnet] Run quickstart.md validation
+- [ ] TXXX [M:sonnet] Update `docs/design/` for every doc the plan's "Design context" names, create the ones
   it marks "will create" (from `docs/design/TEMPLATE.md`), and list this spec under "Built by"
-- [ ] TXXX Update agent context files if guidance changed (`AGENTS.md`, `CLAUDE.md`, the owning
+- [ ] TXXX [M:haiku] Update agent context files if guidance changed (`AGENTS.md`, `CLAUDE.md`, the owning
   skill under `.agents/skills/`)
-- [ ] TXXX Write ADR `docs/decisions/YYYY-MM-DD-<kebab-name>.md` for decision X (one task per item
+- [ ] TXXX [M:sonnet] Write ADR `docs/decisions/YYYY-MM-DD-<kebab-name>.md` for decision X (one task per item
   under the plan's "Significant decisions"; drop this task only when that list is "None")
-- [ ] TXXX Run the repository's `verify`, then `test` commands (named in `AGENTS.md`)
-- [ ] TXXX Run `/speckit-finalize-run`: review, archive the spec into `specs/done/` in the feature
+- [ ] TXXX [M:sonnet] Run the repository's `verify`, then `test` commands (named in `AGENTS.md`);
+  fix failures and report the exact commands, results and failures
+- [ ] TXXX [M:sonnet] Start the app and check the change in it, in a browser if it has a web page;
+  report what was checked and what was seen (drop this task only when there is nothing to run)
+- [ ] TXXX [supervisor] Run `/speckit-finalize-run`: review, archive the spec into `specs/done/` in the feature
   PR, push, repair until branch CI and the PR's checks pass; people review and merge; afterwards
   `--from cleanup` offers worktree removal (explicit approval, branches kept)
 
@@ -232,7 +240,7 @@ Task: "Create [Entity2] model in src/models/[entity2].py"
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
+4. **STOP and VALIDATE**: a subagent tests User Story 1 independently
 5. Deploy/demo if ready
 
 ### Incremental Delivery
