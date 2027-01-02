@@ -82,6 +82,13 @@ template (`[M:x]` model per task). For Claude Code it's enforced: `.claude/setti
 whether the supervisor delegated at all, or chose a sensible model. Codex and Antigravity get the
 written rule only.
 
+**Answers.** The `AGENTS.md` section asks for answers that are short and simple, yet complete, and
+for status answers that cover only the current session's work. It's a written rule, not enforced.
+
+**Session scope.** The `AGENTS.md` section aims for one session per spec. The agent weighs each new
+request: extra tasks in the current spec, or a backlog item (`specs/backlog/<name>.md`) for a new
+session. It's a judgment, not a hard rule, and the user's choice wins.
+
 **Antigravity** (`agy`) reads the same `.agents/skills/` folder as Codex, so it gets the
 `speckit-*` commands and every skill. The kit writes no permission settings for it, so
 Antigravity asks for write and network access its own way.

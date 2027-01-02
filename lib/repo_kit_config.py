@@ -389,6 +389,14 @@ rerun the kit's `bootstrap.sh` after changing it.
   without them; the rest is on you.
 - **Conflicts.** Bring a branch up to date by merging the base branch, never by rebasing or
   force-pushing; resolve conflicts by intent and ask when unclear (skill `pr-conflicts`).
+- **Answers.** Keep every answer short and simple, yet complete; details only when asked. When
+  asked for status or what is left, cover only the work of the current session.
+- **Session scope.** Aim for one session per spec, so scope does not creep. Weigh each new
+  request; this is a judgment, not a hard rule. Needed for the spec's goal, or a small change to
+  what it builds: add it to the spec's `tasks.md`, then build it here. A goal of its own, or big
+  enough for its own spec or pull request: suggest a backlog item (`specs/backlog/<name>.md`) and
+  a new session that starts from it with `/speckit-specify`. Unclear: recommend one in a line and
+  let the user choose. The user's choice wins.
 - **Progress.** For work spanning several stages, repos or agents, keep a dashboard (skill
   `effort-dashboard`).
 - **Skills.** Each skill has one copy, in `.agents/skills/<name>/`: Codex and Antigravity read it
