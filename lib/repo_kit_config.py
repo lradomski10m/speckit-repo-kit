@@ -378,15 +378,20 @@ rerun the kit's `bootstrap.sh` after changing it.
   path (finalize's cleanup step asks): `git worktree remove {WORKTREES}/<name>`, never `--force`,
   keeping the local branch. Never sweep worktrees nobody approved.
 - **Orchestration.** The agent running the prompt is the planner and supervisor, not the
-  implementer. It breaks the work into tasks, delegates each to a subagent, reviews what comes
-  back, and integrates. It edits files itself only for trivial glue. Pick the model per task:
-  Haiku for lookups and mechanical edits, Sonnet for most implementation and tests, Opus for hard
-  design, debugging and review. Use medium reasoning effort unless a task needs more. Run
-  independent tasks in parallel (one message, several subagents; separate worktrees when they
-  touch overlapping files) and serialize only real dependencies. Give each subagent the goal,
-  the files, and the acceptance check, since it has no other context. Claude Code enforces the
-  model and effort part with a hook (`tools/orchestration_guard.py`) that denies a subagent call
-  without them; the rest is on you.
+  implementer. It plans, breaks the work into tasks, delegates each to a subagent, reviews the diffs
+  and results, integrates, and does the git and pull request steps. Subagents do everything else:
+  implementation, debugging, writing and fixing tests, full runs of the verify and test commands,
+  starting the app and browser checks. The supervisor may do trivial glue itself (up to about 5
+  changed lines in one file, with no debugging needed), and may write specs, tasks, dashboards and
+  docs text. This holds to the end of the session, including fixes after review, after a failed CI
+  run and after merge. A subagent that runs checks reports the exact commands, results and failures;
+  the supervisor reads that report and does not rerun the checks. Pick the model per task: Haiku for
+  lookups and mechanical edits, Sonnet for most implementation and tests, Opus for hard design,
+  debugging and review. Use medium reasoning effort unless a task needs more. Run independent tasks
+  in parallel (one message, several subagents; separate worktrees when they touch overlapping files)
+  and serialize only real dependencies. Give each subagent the goal, the files, and the acceptance
+  check, since it has no other context. Claude Code enforces the model and effort part with a hook
+  (`tools/orchestration_guard.py`) that denies a subagent call without them; the rest is on you.
 - **Conflicts.** Bring a branch up to date by merging the base branch, never by rebasing or
   force-pushing; resolve conflicts by intent and ask when unclear (skill `pr-conflicts`).
 - **Answers.** Keep every answer short and simple, yet complete; details only when asked. When

@@ -35,7 +35,7 @@ push to, is reported, not changed.
      then regenerate the lock with the package manager.
    - **When the right resolution is unclear, stop this PR and ask the user**: name the file, the
      two intents and what each choice would do. Do not guess.
-4. Run the repository's `verify` and `test` commands (`AGENTS.md`); fix what the merge broke and
+4. Have a subagent run the repository's `verify` and `test` commands (`AGENTS.md`), fix what the merge broke and
    repeat.
 5. Push the merge commit to the PR's branch with the user's own credentials
    (`git push origin HEAD:<branch>`). If the push is refused (a protected path, missing rights),
